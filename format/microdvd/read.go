@@ -151,8 +151,7 @@ func lineFrameRate(number string, option float64) (float64, error) {
 	}
 	fps, _ := strconv.ParseFloat(number, 64) // a value beyond the float range is +Inf, which the conversion rejects
 	rate, err := model.FrameRateFromFloat(fps)
-	var aerr *model.InvalidArgumentError
-	if errors.As(err, &aerr) {
+	if aerr, ok := errors.AsType[*model.InvalidArgumentError](err); ok {
 		return 0, &model.ParseError{Format: model.MicroDVD, Msg: aerr.Msg}
 	}
 	return rate.Float64(), nil

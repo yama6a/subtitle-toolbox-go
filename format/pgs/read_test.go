@@ -232,8 +232,8 @@ func TestReadFixtureLastCueDuration(t *testing.T) {
 		end  time.Duration
 	}{
 		{name: "default 5 s", end: 25 * time.Second},
-		{name: "1.5 s", last: ptr(1500 * time.Millisecond), end: 21500 * time.Millisecond},
-		{name: "0 s ends the cue at its start", last: ptr(time.Duration(0)), end: 20 * time.Second},
+		{name: "1.5 s", last: new(1500 * time.Millisecond), end: 21500 * time.Millisecond},
+		{name: "0 s ends the cue at its start", last: new(time.Duration(0)), end: 20 * time.Second},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
@@ -246,8 +246,6 @@ func TestReadFixtureLastCueDuration(t *testing.T) {
 		})
 	}
 }
-
-func ptr[T any](v T) *T { return &v }
 
 func TestReadDamage(t *testing.T) {
 	t.Parallel()

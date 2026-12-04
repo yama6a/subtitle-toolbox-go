@@ -87,8 +87,6 @@ func matchedStarts(t *testing.T, s, reference *model.Subtitle, maxDistance time.
 	return matched
 }
 
-func durationPtr(d time.Duration) *time.Duration { return &d }
-
 // Adapted from ReferenceSyncTest::testRealFilesParse and ReferenceSyncSplitTest::testRealFileWithAdBreakParses.
 func TestFixturesParse(t *testing.T) {
 	t.Parallel()
@@ -149,7 +147,7 @@ func TestApplyRealFiles(t *testing.T) {
 
 	split := func(penalty *float64) refsync.Options {
 		return refsync.Options{
-			MinOffset: durationPtr(-180 * time.Second), MaxOffset: durationPtr(180 * time.Second), MaxSplits: 2,
+			MinOffset: new(-180 * time.Second), MaxOffset: new(180 * time.Second), MaxSplits: 2,
 			SplitPenalty: penalty,
 		}
 	}
@@ -209,7 +207,7 @@ func TestApplyRealFiles(t *testing.T) {
 		{
 			name:      "without splits the ad break file does not sync",
 			reference: "own_reference_en_tv_break.srt",
-			opts:      refsync.Options{MinOffset: durationPtr(-180 * time.Second), MaxOffset: durationPtr(180 * time.Second)},
+			opts:      refsync.Options{MinOffset: new(-180 * time.Second), MaxOffset: new(180 * time.Second)},
 			segments:  1,
 			check: func(t *testing.T, r refsync.Report) {
 				t.Helper()
@@ -296,7 +294,7 @@ func TestApplyRandomFiles(t *testing.T) {
 		assert.GreaterOrEqual(t, r.Offset, -60*time.Second)
 
 		r, err = refsync.Apply(target, refsync.Options{
-			Reference: reference, MinOffset: durationPtr(-90 * time.Second), MaxOffset: durationPtr(-60 * time.Second),
+			Reference: reference, MinOffset: new(-90 * time.Second), MaxOffset: new(-60 * time.Second),
 		})
 		require.NoError(t, err)
 		assert.Equal(t, -75*time.Second, r.Offset)
@@ -414,8 +412,8 @@ func TestApplyMovesWordsWithTheirSegment(t *testing.T) {
 	}
 
 	r, err := refsync.Apply(target, refsync.Options{
-		Reference: load(t, "own_reference_en_tv_break.srt"), MinOffset: durationPtr(-180 * time.Second),
-		MaxOffset: durationPtr(180 * time.Second), MaxSplits: 2,
+		Reference: load(t, "own_reference_en_tv_break.srt"), MinOffset: new(-180 * time.Second),
+		MaxOffset: new(180 * time.Second), MaxSplits: 2,
 	})
 	require.NoError(t, err)
 	require.Len(t, r.Segments, 2)
@@ -454,32 +452,32 @@ func TestValidate(t *testing.T) {
 		{
 			name: "offsets and penalty 0 at the limits",
 			opts: refsync.Options{
-				Reference: ref, MinOffset: durationPtr(0), MaxOffset: durationPtr(refsync.MaxOffsetRange),
+				Reference: ref, MinOffset: new(time.Duration(0)), MaxOffset: new(refsync.MaxOffsetRange),
 				MaxSplits: refsync.MaxSplits, SplitPenalty: new(0.0),
 			},
 		},
 		{name: "no reference", opts: refsync.Options{}, msg: "the reference subtitle is missing", option: "Reference"},
 		{
 			name:   "minimum offset below the limit",
-			opts:   refsync.Options{Reference: ref, MinOffset: durationPtr(-86401 * time.Second)},
+			opts:   refsync.Options{Reference: ref, MinOffset: new(-86401 * time.Second)},
 			msg:    "the minimum offset must be from -86400 to 86400 seconds, got -86401",
 			option: "MinOffset",
 		},
 		{
 			name:   "maximum offset above the limit",
-			opts:   refsync.Options{Reference: ref, MaxOffset: durationPtr(86400500 * time.Millisecond)},
+			opts:   refsync.Options{Reference: ref, MaxOffset: new(86400500 * time.Millisecond)},
 			msg:    "the maximum offset must be from -86400 to 86400 seconds, got 86400.5",
 			option: "MaxOffset",
 		},
 		{
 			name:   "minimum above maximum",
-			opts:   refsync.Options{Reference: ref, MinOffset: durationPtr(10 * time.Second), MaxOffset: durationPtr(-10 * time.Second)},
+			opts:   refsync.Options{Reference: ref, MinOffset: new(10 * time.Second), MaxOffset: new(-10 * time.Second)},
 			msg:    "the minimum offset must not be greater than the maximum offset, got 10 and -10",
 			option: "MinOffset",
 		},
 		{
 			name:   "range too wide",
-			opts:   refsync.Options{Reference: ref, MinOffset: durationPtr(-3600 * time.Second), MaxOffset: durationPtr(3600001 * time.Millisecond)},
+			opts:   refsync.Options{Reference: ref, MinOffset: new(-3600 * time.Second), MaxOffset: new(3600001 * time.Millisecond)},
 			msg:    "the minimum and the maximum offset must be at most 7200 seconds apart, got -3600 and 3600.001",
 			option: "MaxOffset",
 		},

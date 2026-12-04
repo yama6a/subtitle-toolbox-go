@@ -63,8 +63,6 @@ func lines(t *testing.T, s *model.Subtitle, r validation.Rules) []string {
 	return out
 }
 
-func style(s model.DialogueDashStyle) *model.DialogueDashStyle { return &s }
-
 type row struct {
 	name  string
 	cues  []model.Cue
@@ -197,7 +195,7 @@ func TestTextRules(t *testing.T) {
 	t.Parallel()
 
 	broadcast := "[A-Za-z0-9!)(,.?:\\-><&@#%+*=/\u00a3$\u00a2\u00a5\u00a9\u00ae\u00bc\u00bd\u00be\u2122'\"]"
-	hyphenSpace, hyphen := style(model.DialogueDashHyphenSpace), style(model.DialogueDashHyphen)
+	hyphenSpace, hyphen := new(model.DialogueDashHyphenSpace), new(model.DialogueDashHyphen)
 	tags := func(name string, want int, lines ...string) row {
 		var w []string
 		if want > 0 {
@@ -295,7 +293,7 @@ func TestEveryRuleInOrder(t *testing.T) {
 	rules := validation.Rules{
 		MaxCharactersPerSecond: 1, MaxCharactersPerLine: 1, MaxLinesPerCue: 1, MinDuration: time.Minute, MaxDuration: time.Millisecond,
 		MinGap: time.Minute, NoOverlap: true, NoEmptyCues: true, NoDoubleSpaces: true, NoLeadingOrTrailingSpaces: true,
-		NoUnbalancedTags: true, DialogueDashStyle: style(model.DialogueDashEnDash), MaxSpeakersPerCue: 1, MaxWordsPerMinute: 1,
+		NoUnbalancedTags: true, DialogueDashStyle: new(model.DialogueDashEnDash), MaxSpeakersPerCue: 1, MaxWordsPerMinute: 1,
 		MinDurationPerWord: time.Minute, AllowedCharacters: "x", NoAllCapsLines: true, RequireCues: true, NoNegativeDuration: true,
 	}
 	assert.Equal(t, []string{"-1 requireCues 0"}, lines(t, subtitle(), rules)[:1])
@@ -388,7 +386,7 @@ func TestFiles(t *testing.T) {
 		},
 		{
 			"dashes after bidi controls", "fixing/rtl-dialogue.srt",
-			validation.Rules{MaxSpeakersPerCue: 1, DialogueDashStyle: style(model.DialogueDashHyphenSpace)},
+			validation.Rules{MaxSpeakersPerCue: 1, DialogueDashStyle: new(model.DialogueDashHyphenSpace)},
 			[]string{
 				"0 dialogueDashStyle 2", "0 maxSpeakersPerCue 2, limit 1", "1 dialogueDashStyle 2", "1 maxSpeakersPerCue 2, limit 1",
 				"2 dialogueDashStyle 2", "2 maxSpeakersPerCue 2, limit 1", "4 dialogueDashStyle 1", "4 maxSpeakersPerCue 2, limit 1",
@@ -403,10 +401,10 @@ func TestFiles(t *testing.T) {
 		{"real WebVTT line length", "vtt/real/w3c_comments.vtt", validation.Rules{MaxCharactersPerLine: 30}, []string{"1 maxCharactersPerLine 33, limit 30"}},
 		{"voices", "vtt/real/w3c_voices.vtt", validation.Rules{MaxSpeakersPerCue: 1}, nil},
 		{"dashes in WebVTT", "vtt/real/webvttpy_netflix.vtt", validation.Rules{MaxSpeakersPerCue: 1}, []string{"17 maxSpeakersPerCue 2, limit 1"}},
-		{"matching dashes", "vtt/real/webvttpy_netflix.vtt", validation.Rules{DialogueDashStyle: style(model.DialogueDashHyphenSpace)}, nil},
+		{"matching dashes", "vtt/real/webvttpy_netflix.vtt", validation.Rules{DialogueDashStyle: new(model.DialogueDashHyphenSpace)}, nil},
 		{
 			"other dashes", "vtt/real/webvttpy_netflix.vtt",
-			validation.Rules{DialogueDashStyle: style(model.DialogueDashEnDashSpace)},
+			validation.Rules{DialogueDashStyle: new(model.DialogueDashEnDashSpace)},
 			[]string{"17 dialogueDashStyle 2"},
 		},
 		{"styled SubRip", "srt/real/own_styled.srt", validation.Rules{NoUnbalancedTags: true}, []string{"7 noUnbalancedTags 1"}},
@@ -418,7 +416,7 @@ func TestFiles(t *testing.T) {
 		{
 			"text rules", "validation/own_text_checks.vtt",
 			validation.Rules{
-				NoDoubleSpaces: true, NoLeadingOrTrailingSpaces: true, NoUnbalancedTags: true, DialogueDashStyle: style(model.DialogueDashHyphenSpace),
+				NoDoubleSpaces: true, NoLeadingOrTrailingSpaces: true, NoUnbalancedTags: true, DialogueDashStyle: new(model.DialogueDashHyphenSpace),
 				MaxSpeakersPerCue: 2, MaxWordsPerMinute: 180, MinDurationPerWord: 300 * time.Millisecond, NoAllCapsLines: true,
 			},
 			[]string{

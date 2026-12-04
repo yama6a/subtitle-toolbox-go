@@ -83,21 +83,21 @@ func TestFromPairExamples(t *testing.T) {
 			"stack keeps the alignment of an unpaired secondary cue",
 			[]row{{0, 1, "first"}},
 			[]row{{5, 6, "later"}},
-			dual.Options{SecondaryStyle: `font color="#ffff00"`, SecondaryAlignment: alignment(model.TopLeft)},
+			dual.Options{SecondaryStyle: `font color="#ffff00"`, SecondaryAlignment: new(model.TopLeft)},
 			[]got{bottom(0, 1, "first"), bottom(5, 6, `<font color="#ffff00">later</font>`)},
 		},
 		{
 			"top-bottom with an alignment",
 			[]row{{0, 2, "first"}},
 			[]row{{0, 2, "erste"}},
-			dual.Options{Mode: dual.ModeTopBottom, SecondaryAlignment: alignment(model.TopRight)},
+			dual.Options{Mode: dual.ModeTopBottom, SecondaryAlignment: new(model.TopRight)},
 			[]got{bottom(0, 2, "first"), at(model.TopRight, 0, 2, "erste")},
 		},
 		{
 			"top-bottom at the bottom",
 			[]row{{0, 2, "first"}},
 			[]row{{0, 2, "erste"}},
-			dual.Options{Mode: dual.ModeTopBottom, SecondaryAlignment: alignment(model.BottomCenter)},
+			dual.Options{Mode: dual.ModeTopBottom, SecondaryAlignment: new(model.BottomCenter)},
 			[]got{bottom(0, 2, "first"), bottom(0, 2, "erste")},
 		},
 		{
@@ -111,14 +111,14 @@ func TestFromPairExamples(t *testing.T) {
 			"top-bottom with a tolerance of 0",
 			[]row{{1, 4, "first"}},
 			[]row{{1.25, 3.7, "erste"}},
-			dual.Options{Mode: dual.ModeTopBottom, TimeTolerance: tolerance(0)},
+			dual.Options{Mode: dual.ModeTopBottom, TimeTolerance: new(time.Duration(0))},
 			[]got{bottom(1, 4, "first"), at(model.TopCenter, 1.25, 3.7, "erste")},
 		},
 		{
 			"top-bottom snaps to an equal time with a tolerance of 0",
 			[]row{{1, 4, "first"}},
 			[]row{{1, 3.7, "erste"}},
-			dual.Options{Mode: dual.ModeTopBottom, TimeTolerance: tolerance(0)},
+			dual.Options{Mode: dual.ModeTopBottom, TimeTolerance: new(time.Duration(0))},
 			[]got{bottom(1, 4, "first"), at(model.TopCenter, 1, 3.7, "erste")},
 		},
 		{
@@ -146,7 +146,7 @@ func TestFromPairExamples(t *testing.T) {
 			"top-bottom with a tolerance that includes the distance",
 			[]row{{1, 4, "first"}},
 			[]row{{1.25, 3.5, "erste"}},
-			dual.Options{Mode: dual.ModeTopBottom, TimeTolerance: tolerance(250 * time.Millisecond)},
+			dual.Options{Mode: dual.ModeTopBottom, TimeTolerance: new(250 * time.Millisecond)},
 			[]got{bottom(1, 4, "first"), at(model.TopCenter, 1, 3.5, "erste")},
 		},
 		{
@@ -188,7 +188,7 @@ func TestFromPairChangesNeitherInput(t *testing.T) {
 
 	for _, opts := range []dual.Options{
 		{SecondaryStyle: "i"},
-		{Mode: dual.ModeTopBottom, SecondaryAlignment: alignment(model.TopLeft)},
+		{Mode: dual.ModeTopBottom, SecondaryAlignment: new(model.TopLeft)},
 	} {
 		primary, secondary := load(t, "station_en.srt"), load(t, "station_de.srt")
 		primaryBefore, secondaryBefore := primary.Clone(), secondary.Clone()
@@ -473,12 +473,12 @@ func TestOptionsValidate(t *testing.T) {
 		opts dual.Options
 		msg  string
 	}{
-		{"a negative tolerance", dual.Options{TimeTolerance: tolerance(-100 * time.Millisecond)}, "the time tolerance -0.1 must not be negative"},
+		{"a negative tolerance", dual.Options{TimeTolerance: new(-100 * time.Millisecond)}, "the time tolerance -0.1 must not be negative"},
 		{"an unknown tag", dual.Options{SecondaryStyle: "c.yellow"}, `the secondary style c.yellow must be a core markup tag such as i or font color="#ffff00"`},
 		{"a tag that is no core tag", dual.Options{SecondaryStyle: "em"}, `the secondary style em must be a core markup tag such as i or font color="#ffff00"`},
 		{"only white space", dual.Options{SecondaryStyle: "  "}, `the secondary style    must be a core markup tag such as i or font color="#ffff00"`},
 		{"an unknown mode", dual.Options{Mode: "topBottom"}, `the mode "topBottom" is not stack or top-bottom`},
-		{"an alignment outside the grid", dual.Options{SecondaryAlignment: alignment(9)}, "the secondary alignment Alignment(9) is not one of the 9 alignment constants"},
+		{"an alignment outside the grid", dual.Options{SecondaryAlignment: new(model.Alignment(9))}, "the secondary alignment Alignment(9) is not one of the 9 alignment constants"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -504,13 +504,13 @@ func TestOptionsValidateAccepts(t *testing.T) {
 		{},
 		{Mode: dual.ModeStack},
 		{Mode: dual.ModeTopBottom},
-		{TimeTolerance: tolerance(0)},
+		{TimeTolerance: new(time.Duration(0))},
 		{SecondaryStyle: "b"},
 		{SecondaryStyle: "u"},
 		{SecondaryStyle: "s"},
 		{SecondaryStyle: "v"},
-		{SecondaryAlignment: alignment(model.BottomCenter)},
-		{SecondaryAlignment: alignment(model.TopRight)},
+		{SecondaryAlignment: new(model.BottomCenter)},
+		{SecondaryAlignment: new(model.TopRight)},
 	} {
 		assert.NoError(t, opts.Validate(), opts)
 	}

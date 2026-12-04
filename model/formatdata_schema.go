@@ -215,8 +215,8 @@ func checkGoTypes(v any, path string) string {
 	if problem == "" {
 		return ""
 	}
-	for i := len(steps) - 1; i >= 0; i-- {
-		path = steps[i].appendTo(path)
+	for _, step := range slices.Backward(steps) {
+		path = step.appendTo(path)
 	}
 	return "the field " + path + problem
 }

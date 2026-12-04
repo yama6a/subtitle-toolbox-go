@@ -2,6 +2,7 @@ package ass
 
 import (
 	"regexp"
+	"slices"
 	"strings"
 	"time"
 
@@ -261,8 +262,8 @@ func (m *textMarkup) openStyle(style record) {
 }
 
 func (m *textMarkup) closeAll() {
-	for j := len(m.open) - 1; j >= 0; j-- {
-		m.b.WriteString("</" + m.open[j].name + ">")
+	for _, v := range slices.Backward(m.open) {
+		m.b.WriteString("</" + v.name + ">")
 	}
 	m.open = nil
 }

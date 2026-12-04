@@ -2,6 +2,7 @@ package dcp
 
 import (
 	"io"
+	"maps"
 	"math"
 	"regexp"
 	"slices"
@@ -434,9 +435,7 @@ func collectElementRuns(n *xmlraw.Node, font map[string]string, runs *[]markupco
 // trimmed, so Interop Underlined and SMPTE Underline both count.
 func mergeFont(n *xmlraw.Node, font map[string]string) map[string]string {
 	out := make(map[string]string, len(font)+len(n.Attrs))
-	for k, v := range font {
-		out[k] = v
-	}
+	maps.Copy(out, font)
 	for _, a := range attributes(n) {
 		out[markupcore.ASCIILower(a.name)] = markupcore.ASCIILower(strings.Trim(a.value, markupcore.TrimSet))
 	}

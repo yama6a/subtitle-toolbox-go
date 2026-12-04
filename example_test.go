@@ -836,8 +836,7 @@ func ExampleParse_error() {
 
 	r := strings.NewReader(content)
 	_, _, err := stbox.Parse(r, r.Size(), stbox.ReadOptions{Format: stbox.SubRip})
-	var perr *stbox.ParseError
-	if errors.As(err, &perr) {
+	if perr, ok := errors.AsType[*stbox.ParseError](err); ok {
 		fmt.Println(perr.Format, perr.Line)
 	}
 	fmt.Println(errors.Is(err, stbox.ErrParse))

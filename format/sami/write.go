@@ -207,18 +207,19 @@ func values(v any) ([]any, bool) {
 }
 
 func (wr writer) openParagraph(attrs []attr) string {
-	tag := "<P"
+	var tag strings.Builder
+	tag.WriteString("<P")
 	if wr.hasClass {
-		tag += " Class=" + wr.class
+		tag.WriteString(" Class=" + wr.class)
 	}
 	for _, a := range attrs {
 		value := a.value
 		if !bareValueRegexp.MatchString(value) {
 			value = `"` + attributeEscaper.Replace(value) + `"`
 		}
-		tag += " " + asciiUpper(a.name) + "=" + value
+		tag.WriteString(" " + asciiUpper(a.name) + "=" + value)
 	}
-	return tag + ">"
+	return tag.String() + ">"
 }
 
 // breakLines writes each line break of line as <br>. That is an LF, an entity that core markup decodes to LF such

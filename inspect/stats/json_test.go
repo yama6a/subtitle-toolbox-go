@@ -46,9 +46,9 @@ func TestMarshalJSONDurations(t *testing.T) {
 		in   stats.Statistics
 		want string
 	}{
-		{"fraction", stats.Statistics{TotalDisplayTime: 4900 * time.Millisecond, Span: ptr(time.Second)}, `"totalDisplayTime":4.9,"span":1,`},
-		{"negative", stats.Statistics{Span: ptr(-1500 * time.Millisecond)}, `"span":-1.5,`},
-		{"zero", stats.Statistics{Span: ptr(time.Duration(0))}, `"span":0,`},
+		{"fraction", stats.Statistics{TotalDisplayTime: 4900 * time.Millisecond, Span: new(time.Second)}, `"totalDisplayTime":4.9,"span":1,`},
+		{"negative", stats.Statistics{Span: new(-1500 * time.Millisecond)}, `"span":-1.5,`},
+		{"zero", stats.Statistics{Span: new(time.Duration(0))}, `"span":0,`},
 		{
 			"gaps",
 			stats.Statistics{Gaps: &stats.DurationRange{Min: -500 * time.Millisecond, Average: 250 * time.Millisecond, Max: time.Second}},

@@ -195,7 +195,7 @@ func (f *File) readEncodings(encodings ebml.Header) ([]encoding, error) {
 		if e.ID != idEncoding {
 			continue
 		}
-		o := ordered{encoding: encoding{scope: 1}}
+		o := ordered{scope: 1}
 		for c, err := range f.r.Children(e) {
 			if err != nil {
 				return nil, err

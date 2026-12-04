@@ -214,8 +214,7 @@ func ExampleParseError() {
 	}
 	err := fmt.Errorf("read movie.srt: %w", read())
 
-	var perr *model.ParseError
-	if errors.As(err, &perr) {
+	if perr, ok := errors.AsType[*model.ParseError](err); ok {
 		fmt.Println(errors.Is(err, model.ErrParse), perr.Format, perr.Line)
 	}
 	fmt.Println(err)

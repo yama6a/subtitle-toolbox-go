@@ -306,7 +306,7 @@ func TestDualHelp(t *testing.T) {
 	assert.NotContains(t, got.Stdout, "  --from ")
 	assert.NotContains(t, got.Stdout, "--keep-going")
 	var names []string
-	for _, line := range strings.Split(got.Stdout, "\n") {
+	for line := range strings.SplitSeq(got.Stdout, "\n") {
 		if name, ok := strings.CutPrefix(line, "  --primary"); ok || strings.HasPrefix(line, "  --secondary") {
 			names = append(names, strings.Fields(strings.TrimPrefix(line+name, "  "))[0])
 		}

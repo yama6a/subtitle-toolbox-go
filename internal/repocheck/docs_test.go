@@ -122,7 +122,7 @@ func TestDocsIndex(t *testing.T) {
 	t.Parallel()
 	index := readFile(t, "docs/README.md")
 	var rows []string
-	for _, line := range strings.Split(index, "\n") {
+	for line := range strings.SplitSeq(index, "\n") {
 		if strings.HasPrefix(line, "|") {
 			rows = append(rows, line)
 		}
@@ -196,7 +196,7 @@ func TestReadmeFormats(t *testing.T) {
 	require.True(t, ok)
 	section, _, _ = strings.Cut(section, "\n## ")
 	var got []row
-	for _, line := range strings.Split(section, "\n") {
+	for line := range strings.SplitSeq(section, "\n") {
 		cells := strings.Split(strings.Trim(strings.TrimSpace(line), "|"), "|")
 		if !strings.HasPrefix(line, "|") || len(cells) != 7 || strings.TrimSpace(cells[0]) == "Format" || strings.HasPrefix(strings.TrimSpace(cells[0]), ":") {
 			continue

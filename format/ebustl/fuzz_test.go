@@ -30,8 +30,7 @@ func FuzzRead(f *testing.F) {
 				}
 			}
 			if _, err := ebustl.Write(io.Discard, s, model.CommonWriteOptions{}, ebustl.WriteOptions{}); err != nil {
-				var uerr *model.UnwritableError
-				if !errors.As(err, &uerr) {
+				if _, ok := errors.AsType[*model.UnwritableError](err); !ok {
 					t.Fatalf("Write returned %v, which is no *UnwritableError", err)
 				}
 			}

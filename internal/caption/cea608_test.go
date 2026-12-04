@@ -18,7 +18,7 @@ import (
 func line(t *testing.T, start int64, tokens string) cea608.CodeLine {
 	t.Helper()
 	l := cea608.CodeLine{Start: start}
-	for _, tok := range strings.Fields(tokens) {
+	for tok := range strings.FieldsSeq(tokens) {
 		if text, ok := strings.CutPrefix(tok, "t:"); ok {
 			text = strings.ReplaceAll(text, "_", " ")
 			for i := 0; i < len(text); i += 2 {

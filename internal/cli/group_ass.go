@@ -38,8 +38,7 @@ func assWriteOptions(a *args) (ass.WriteOptions, bool, error) {
 	}
 	opts := ass.WriteOptions{KaraokeTag: ass.KaraokeTag(tag), Style: style}
 	if err := opts.Validate(); err != nil {
-		var aerr *stbox.InvalidArgumentError
-		if errors.As(err, &aerr) {
+		if aerr, ok := errors.AsType[*stbox.InvalidArgumentError](err); ok {
 			return ass.WriteOptions{}, false, usage("The option --ass-style is not valid. " + parsing.Sentence(aerr.Msg))
 		}
 		return ass.WriteOptions{}, false, err

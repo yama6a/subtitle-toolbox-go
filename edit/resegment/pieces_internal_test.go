@@ -91,7 +91,7 @@ func TestPieces(t *testing.T) {
 func TestPiecesOfCJKPunctuation(t *testing.T) {
 	t.Parallel()
 
-	jp := strings.Split(strings.TrimSpace(string(testfiles.Read(t, "resegmenting/cjk_texts.txt"))), "\n")[0]
+	jp, _, _ := strings.Cut(strings.TrimSpace(string(testfiles.Read(t, "resegmenting/cjk_texts.txt"))), "\n")
 	ps := newCuePieces(model.Cue{End: 10 * time.Second, Lines: []string{jp}})
 
 	require.Len(t, ps.pieces, 5)

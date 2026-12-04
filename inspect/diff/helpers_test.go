@@ -64,5 +64,3 @@ func compare(tb testing.TB, old, updated *model.Subtitle, opts diff.Options) []w
 	require.NoError(tb, err)
 	return summarize(differences)
 }
-
-func tolerance(d time.Duration) *time.Duration { return &d }

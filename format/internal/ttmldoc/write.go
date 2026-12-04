@@ -179,18 +179,19 @@ func paragraphID(c model.Cue) (string, bool) {
 
 func (w *writer) rootAttributes(s *model.Subtitle, stored []Attr) string {
 	lang, _ := s.Metadata(model.MetadataLanguage)
-	out := w.declarations() + w.attribute("xml:lang", lang)
+	var out strings.Builder
+	out.WriteString(w.declarations() + w.attribute("xml:lang", lang))
 	for _, a := range stored {
 		prefix, local := splitName(a.Name)
 		parameter := prefix != "" && slices.Contains(ParameterNamespaces, w.uris[prefix])
 		if w.isWritable(a.Name) && (!parameter || !slices.Contains(skippedRootParameters, local)) {
-			out += w.formatAttribute(a)
+			out.WriteString(w.formatAttribute(a))
 		}
 	}
 	for _, a := range w.opts.RootAttributes {
-		out += w.attribute(a.Name, a.Value)
+		out.WriteString(w.attribute(a.Name, a.Value))
 	}
-	return out
+	return out.String()
 }
 
 // paragraph returns the <p> without "<p" and without xml:id, so the caller adds the ID in output order.

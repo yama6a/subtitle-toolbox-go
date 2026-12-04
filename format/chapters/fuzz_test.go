@@ -74,8 +74,7 @@ func fuzzRead(f *testing.F, rd reader, wr writer, folder string, seeds ...string
 			}
 			checkChapters(t, s)
 			if _, err := wr(&bytes.Buffer{}, s, model.CommonWriteOptions{}, chapters.WriteOptions{}); err != nil {
-				var uerr *model.UnwritableError
-				if !errors.As(err, &uerr) {
+				if _, ok := errors.AsType[*model.UnwritableError](err); !ok {
 					t.Fatalf("write returned %v", err)
 				}
 			}

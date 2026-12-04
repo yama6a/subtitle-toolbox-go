@@ -23,7 +23,7 @@ const (
 func blockBytes(t *testing.T, block string) (service int, data []byte) {
 	t.Helper()
 	service = 1
-	for _, tok := range strings.Fields(block) {
+	for tok := range strings.FieldsSeq(block) {
 		if n, ok := strings.CutPrefix(tok, "@"); ok {
 			service, _ = strconv.Atoi(n)
 		} else if text, ok := strings.CutPrefix(tok, "t:"); ok {

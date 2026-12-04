@@ -120,8 +120,7 @@ func TestReadParts(t *testing.T) {
 			st := parsing.NewState(model.SubRip, model.CommonReadOptions{Lenient: tt.lenient})
 			got, err := rules.ReadParts(st, block, 3, tt.parse)
 			if tt.wantErr != nil {
-				var perr *model.ParseError
-				if errors.As(tt.wantErr, &perr) {
+				if perr, ok := errors.AsType[*model.ParseError](tt.wantErr); ok {
 					require.ErrorAs(t, err, &perr)
 					assert.Equal(t, tt.wantErr, perr)
 				} else {

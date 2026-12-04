@@ -635,8 +635,7 @@ func cuePosition(c *model.Cue, d *model.Data, path string) string {
 	if msg := positionOffset(&c.Position, obj, path); msg != "" {
 		return msg
 	}
-	var iae *model.InvalidArgumentError
-	if errors.As(c.Position.Validate(), &iae) {
+	if iae, ok := errors.AsType[*model.InvalidArgumentError](c.Position.Validate()); ok {
 		return path + validateKeys[iae.Option] + " is out of range. " + parsing.Capitalize(iae.Msg)
 	}
 	return ""

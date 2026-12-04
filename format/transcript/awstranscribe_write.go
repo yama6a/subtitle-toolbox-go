@@ -3,6 +3,7 @@ package transcript
 import (
 	"fmt"
 	"io"
+	"slices"
 	"strings"
 	"time"
 	"unicode"
@@ -218,8 +219,8 @@ func awsFirstMember(group []orderedjson.Value, key string) orderedjson.Value {
 }
 
 func awsLastMember(group []orderedjson.Value, key string) orderedjson.Value {
-	for i := len(group) - 1; i >= 0; i-- {
-		if v, ok := group[i].Get(key); ok {
+	for _, g := range slices.Backward(group) {
+		if v, ok := g.Get(key); ok {
 			return v
 		}
 	}

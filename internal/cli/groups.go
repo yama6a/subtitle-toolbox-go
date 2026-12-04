@@ -2,6 +2,7 @@ package cli
 
 import (
 	"context"
+	"slices"
 	"strings"
 
 	stbox "github.com/yama6a/subtitle-toolbox-go/v5"
@@ -99,10 +100,8 @@ func needsOneOf(a *args, needed []string, opt string) error {
 	if !a.Has(opt) {
 		return nil
 	}
-	for _, n := range needed {
-		if a.Has(n) {
-			return nil
-		}
+	if slices.ContainsFunc(needed, a.Has) {
+		return nil
 	}
 	list := "--" + needed[len(needed)-1]
 	if len(needed) > 1 {

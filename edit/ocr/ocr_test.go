@@ -155,8 +155,7 @@ func TestRunErrors(t *testing.T) {
 			report, err := ocr.Apply(ctx, s, tt.engine(cancel), "")
 
 			require.ErrorIs(t, err, tt.wantIs)
-			var cueErr *ocr.CueError
-			if errors.As(err, &cueErr) {
+			if cueErr, ok := errors.AsType[*ocr.CueError](err); ok {
 				assert.Equal(t, tt.wantCue, cueErr.CueIndex)
 			} else {
 				assert.NotErrorIs(t, err, ocr.ErrRecognize)

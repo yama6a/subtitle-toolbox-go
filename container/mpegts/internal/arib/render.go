@@ -2,6 +2,7 @@ package arib
 
 import (
 	"cmp"
+	"maps"
 	"slices"
 	"strings"
 
@@ -35,13 +36,13 @@ func (d *Decoder) render() ([]string, model.Alignment) {
 	}
 	runs := buildRuns(rubies)
 	readings, lines := placeRuns(rows, runs)
-	for _, y := range sortedKeys(rows) {
+	for _, y := range slices.Sorted(maps.Keys(rows)) {
 		if line := renderRow(rows[y], readings[y], runs); line != "" {
 			lines[y] = append(lines[y], line)
 		}
 	}
 	var out []string
-	for _, y := range sortedKeys(lines) {
+	for _, y := range slices.Sorted(maps.Keys(lines)) {
 		out = append(out, lines[y]...)
 	}
 	return out, d.alignment()
@@ -52,7 +53,7 @@ func (d *Decoder) render() ([]string, model.Alignment) {
 func placeRuns(rows map[int][]cell, runs []run) (readings map[int]map[int]int, lines map[int][]string) {
 	readings = map[int]map[int]int{}
 	lines = map[int][]string{}
-	rowYs := sortedKeys(rows)
+	rowYs := slices.Sorted(maps.Keys(rows))
 	for i, r := range runs {
 		below := slices.IndexFunc(rowYs, func(y int) bool { return y > r.y })
 		if below < 0 || !attach(rows[rowYs[below]], readings, rowYs[below], r, i) {
@@ -65,7 +66,7 @@ func placeRuns(rows map[int][]cell, runs []run) (readings map[int]map[int]int, l
 // buildRuns joins the ruby characters that touch on one y into runs, from top to bottom and from left to right.
 func buildRuns(rubies map[int][]cell) []run {
 	var runs []run
-	for _, y := range sortedKeys(rubies) {
+	for _, y := range slices.Sorted(maps.Keys(rubies)) {
 		cells := rubies[y]
 		slices.SortStableFunc(cells, func(a, b cell) int { return cmp.Compare(a.x, b.x) })
 		for _, c := range cells {
@@ -78,15 +79,6 @@ func buildRuns(rubies map[int][]cell) []run {
 		}
 	}
 	return runs
-}
-
-func sortedKeys[V any](m map[int]V) []int {
-	keys := make([]int, 0, len(m))
-	for k := range m {
-		keys = append(keys, k)
-	}
-	slices.Sort(keys)
-	return keys
 }
 
 // attach gives the characters of row that the run covers the reading i. The middle of a character must lie under

@@ -15,8 +15,6 @@ import (
 	"github.com/yama6a/subtitle-toolbox-go/v5/model"
 )
 
-func ptr(n int) *int { return &n }
-
 func rate(tb testing.TB, fps float64) model.FrameRate {
 	tb.Helper()
 	r, err := model.FrameRateFromFloat(fps)
@@ -73,7 +71,7 @@ func TestApplyExamples(t *testing.T) {
 			"chain up to window minus 1",
 			frames{{100, 140}, {142, 180}, {183, 220}, {231, 300}, {312, 400}},
 			nil,
-			timing.Options{SnapWindowFrames: ptr(12)},
+			timing.Options{SnapWindowFrames: new(12)},
 			frames{{100, 140}, {142, 181}, {183, 229}, {231, 300}, {312, 400}},
 			false,
 		},
@@ -87,7 +85,7 @@ func TestApplyExamples(t *testing.T) {
 			frames{{100, 119}, {198, 215}},
 			false,
 		},
-		{"min duration option", frames{{100, 119}}, []int64{120}, timing.Options{MinDurationFrames: ptr(10)}, frames{{100, 118}}, false},
+		{"min duration option", frames{{100, 119}}, []int64{120}, timing.Options{MinDurationFrames: new(10)}, frames{{100, 118}}, false},
 		{
 			"too close to a neighbour",
 			frames{{100, 150}, {153, 229}, {230, 260}},
@@ -101,11 +99,11 @@ func TestApplyExamples(t *testing.T) {
 			"min gap option",
 			frames{{200, 240}, {247, 300}, {400, 450}},
 			[]int64{455},
-			timing.Options{MinGapFrames: ptr(3)},
+			timing.Options{MinGapFrames: new(3)},
 			frames{{200, 244}, {247, 300}, {400, 452}},
 			false,
 		},
-		{"window 0 needs the same frame", frames{{101, 150}, {200, 250}}, []int64{100, 200}, timing.Options{SnapWindowFrames: ptr(0)}, frames{{101, 150}, {200, 250}}, false},
+		{"window 0 needs the same frame", frames{{101, 150}, {200, 250}}, []int64{100, 200}, timing.Options{SnapWindowFrames: new(0)}, frames{{101, 150}, {200, 250}}, false},
 	}
 	for _, tt := range tests {
 		fps := []float64{24}
@@ -219,9 +217,9 @@ func TestValidate(t *testing.T) {
 			"timing.Options.FrameRate",
 			"the frame rate must be 30000/1001, 2997/100, 60000/1001 or 2997/50 for drop-frame time codes, got 24",
 		},
-		{"window", timing.Options{FrameRate: r, SnapWindowFrames: ptr(-1)}, "timing.Options.SnapWindowFrames", "the snap window must not be negative, got -1"},
-		{"gap", timing.Options{FrameRate: r, MinGapFrames: ptr(-2)}, "timing.Options.MinGapFrames", "the minimum gap must not be negative, got -2"},
-		{"duration", timing.Options{FrameRate: r, MinDurationFrames: ptr(-3)}, "timing.Options.MinDurationFrames", "the minimum duration must not be negative, got -3"},
+		{"window", timing.Options{FrameRate: r, SnapWindowFrames: new(-1)}, "timing.Options.SnapWindowFrames", "the snap window must not be negative, got -1"},
+		{"gap", timing.Options{FrameRate: r, MinGapFrames: new(-2)}, "timing.Options.MinGapFrames", "the minimum gap must not be negative, got -2"},
+		{"duration", timing.Options{FrameRate: r, MinDurationFrames: new(-3)}, "timing.Options.MinDurationFrames", "the minimum duration must not be negative, got -3"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

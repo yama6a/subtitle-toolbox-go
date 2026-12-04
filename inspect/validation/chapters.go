@@ -20,10 +20,10 @@ func CheckYouTubeChapters(s *model.Subtitle) []Violation {
 	cues := s.Cues()
 	var out []Violation
 	if len(cues) > 0 && cues[0].Start.Truncate(time.Second) > 0 {
-		out = append(out, Violation{Cue: 0, Rule: RuleFirstChapterAtZero, Value: timecode.FloatSeconds(cues[0].Start), Limit: limitOf(0)})
+		out = append(out, Violation{Cue: 0, Rule: RuleFirstChapterAtZero, Value: timecode.FloatSeconds(cues[0].Start), Limit: new(float64(0))})
 	}
 	if len(cues) < YouTubeMinChapters {
-		out = append(out, Violation{Cue: NoCue, Rule: RuleMinChapters, Value: float64(len(cues)), Limit: limitOf(YouTubeMinChapters)})
+		out = append(out, Violation{Cue: NoCue, Rule: RuleMinChapters, Value: float64(len(cues)), Limit: new(float64(YouTubeMinChapters))})
 	}
 	for i, c := range cues {
 		d := c.End - c.Start
@@ -31,7 +31,7 @@ func CheckYouTubeChapters(s *model.Subtitle) []Violation {
 			continue
 		}
 		if d < YouTubeMinDuration {
-			out = append(out, Violation{Cue: i, Rule: RuleMinDuration, Value: timecode.FloatSeconds(d), Limit: limitOf(YouTubeMinDuration.Seconds())})
+			out = append(out, Violation{Cue: i, Rule: RuleMinDuration, Value: timecode.FloatSeconds(d), Limit: new(YouTubeMinDuration.Seconds())})
 		}
 	}
 	return out

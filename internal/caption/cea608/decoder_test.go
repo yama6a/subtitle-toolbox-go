@@ -17,7 +17,7 @@ import (
 func words(t *testing.T, tokens string) []uint16 {
 	t.Helper()
 	var out []uint16
-	for _, tok := range strings.Fields(tokens) {
+	for tok := range strings.FieldsSeq(tokens) {
 		if text, ok := strings.CutPrefix(tok, "t:"); ok {
 			text = strings.ReplaceAll(text, "_", " ")
 			for i := 0; i < len(text); i += 2 {

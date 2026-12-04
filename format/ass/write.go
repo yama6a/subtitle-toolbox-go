@@ -580,9 +580,9 @@ func (tc *tokenConverter) closeFont() (string, bool) {
 	if closed == "" {
 		return "", false
 	}
-	for i := len(tc.colors) - 1; i >= 0; i-- {
-		if tc.colors[i] != "" {
-			return colorTag(tc.colors[i]), true
+	for _, v := range slices.Backward(tc.colors) {
+		if v != "" {
+			return colorTag(v), true
 		}
 	}
 	return `\c`, true

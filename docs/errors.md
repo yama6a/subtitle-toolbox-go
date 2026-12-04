@@ -10,8 +10,7 @@ content := "1\n00:00:01,000 --> 00:00:04,000\nHello\n\n2\n00:00:05,000 => 00:00:
 
 r := strings.NewReader(content)
 _, _, err := stbox.Parse(r, r.Size(), stbox.ReadOptions{Format: stbox.SubRip})
-var perr *stbox.ParseError
-if errors.As(err, &perr) {
+if perr, ok := errors.AsType[*stbox.ParseError](err); ok {
 	fmt.Println(perr.Format, perr.Line)
 }
 fmt.Println(errors.Is(err, stbox.ErrParse))

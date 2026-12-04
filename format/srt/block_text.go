@@ -2,6 +2,7 @@ package srt
 
 import (
 	"regexp"
+	"slices"
 	"strings"
 
 	"github.com/yama6a/subtitle-toolbox-go/v5/format/internal/ssatag"
@@ -82,8 +83,8 @@ func convertOverrideTags(text string) (string, int) {
 		}
 		return tags.String() + "{" + unknown.String() + "}"
 	})
-	for i := len(open) - 1; i >= 0; i-- {
-		text += "</" + open[i] + ">"
+	for _, o := range slices.Backward(open) {
+		text += "</" + o + ">"
 	}
 	return text, numpad
 }

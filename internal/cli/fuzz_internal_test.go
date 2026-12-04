@@ -21,8 +21,7 @@ func FuzzParseArgs(f *testing.F) {
 	f.Fuzz(func(t *testing.T, in string) {
 		a, err := parseArgs(strings.Split(in, "\x00"), opts)
 		if err != nil {
-			var ue *usageError
-			if !errors.As(err, &ue) {
+			if _, ok := errors.AsType[*usageError](err); !ok {
 				t.Fatalf("error %v is not a usage error", err)
 			}
 			return

@@ -156,8 +156,8 @@ func distributeText(out [][]token, text string, cuts []int, piece, offset int) (
 // removeLast removes the last number from open. A number is in open at most once, because the codec numbers
 // each tag pair once, so this is the only match.
 func removeLast(open []int, number int) []int {
-	for k := len(open) - 1; k >= 0; k-- {
-		if open[k] == number {
+	for k, o := range slices.Backward(open) {
+		if o == number {
 			return slices.Delete(open, k, k+1)
 		}
 	}
@@ -182,8 +182,8 @@ func balance(pieces [][]token) [][]token {
 			}
 			balanced = append(balanced, t)
 		}
-		for k := len(open) - 1; k >= 0; k-- {
-			balanced = append(balanced, token{kind: closeToken, number: open[k]})
+		for _, o := range slices.Backward(open) {
+			balanced = append(balanced, token{kind: closeToken, number: o})
 		}
 		pieces[i] = balanced
 	}

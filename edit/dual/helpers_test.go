@@ -59,10 +59,6 @@ func at(a model.Alignment, start, end float64, text string) got {
 	return got{seconds(start), seconds(end), text, a}
 }
 
-func tolerance(d time.Duration) *time.Duration { return &d }
-
-func alignment(a model.Alignment) *model.Alignment { return &a }
-
 func load(tb testing.TB, name string) *model.Subtitle {
 	tb.Helper()
 

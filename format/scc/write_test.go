@@ -274,7 +274,7 @@ func TestWriteScheduler(t *testing.T) {
 			out, report := write(t, subtitle(tt.cues...), model.CommonWriteOptions{}, scc.WriteOptions{})
 			assert.Empty(t, report.Changes)
 			var labels []string
-			for _, l := range strings.Split(out, "\n") {
+			for l := range strings.SplitSeq(out, "\n") {
 				if len(l) > 11 && l[2] == ':' {
 					labels = append(labels, l[:11])
 				}

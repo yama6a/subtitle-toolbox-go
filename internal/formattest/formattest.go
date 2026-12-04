@@ -23,8 +23,7 @@ func CheckRead(tb testing.TB, s *model.Subtitle, warnings []model.ParseWarning, 
 	tb.Helper()
 
 	if err != nil {
-		var perr *model.ParseError
-		if !errors.As(err, &perr) {
+		if _, ok := errors.AsType[*model.ParseError](err); !ok {
 			tb.Fatalf("read returned %v, which is no *model.ParseError", err)
 		}
 		if strings.HasSuffix(err.Error(), ".") {

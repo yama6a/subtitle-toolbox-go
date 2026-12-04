@@ -50,7 +50,7 @@ func (st Statistics) MarshalJSON() ([]byte, error) {
 		out.MostUsedWords[i] = jsonWord(st.MostUsedWords[i])
 	}
 	if st.Span != nil {
-		out.Span = ptr(st.Span.Seconds())
+		out.Span = new(st.Span.Seconds())
 	}
 	if g := st.Gaps; g != nil {
 		out.Gaps = &jsonRange{Min: g.Min.Seconds(), Average: g.Average.Seconds(), Max: g.Max.Seconds()}
@@ -63,8 +63,6 @@ func (st Statistics) MarshalJSON() ([]byte, error) {
 	}
 	return bytes.TrimSuffix(buf.Bytes(), []byte("\n")), nil
 }
-
-func ptr[T any](v T) *T { return &v }
 
 func newJSONRange(r *Range) *jsonRange {
 	if r == nil {

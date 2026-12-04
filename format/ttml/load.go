@@ -64,8 +64,7 @@ func (r *reader) recoverDocument(content string, firstErr error) (*xmlraw.Node, 
 		return nil, r.parseError(model.NoLine, notWellFormed)
 	}
 	msg, line := "", model.NoLine
-	var serr *xmlraw.SyntaxError
-	if errors.As(firstErr, &serr) {
+	if serr, ok := errors.AsType[*xmlraw.SyntaxError](firstErr); ok {
 		msg = " " + parsing.Capitalize(strings.TrimRight(serr.Msg, ". \n")) + "."
 		line = serr.Line
 	}

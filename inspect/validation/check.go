@@ -87,8 +87,6 @@ func (c *checker) count(cue int, rule Rule, n int) {
 	}
 }
 
-func limitOf(v float64) *float64 { return &v }
-
 // measures holds what the rules read of one cue.
 type measures struct {
 	readingspeed.Measures
@@ -133,12 +131,12 @@ func (c *checker) lengthRules(i int, m measures) {
 	if r.MaxCharactersPerLine > 0 {
 		for _, n := range m.LineLengths {
 			if n > r.MaxCharactersPerLine {
-				c.add(i, RuleMaxCharactersPerLine, float64(n), limitOf(float64(r.MaxCharactersPerLine)))
+				c.add(i, RuleMaxCharactersPerLine, float64(n), new(float64(r.MaxCharactersPerLine)))
 			}
 		}
 	}
 	if r.MaxLinesPerCue > 0 && m.visibleLines > r.MaxLinesPerCue {
-		c.add(i, RuleMaxLinesPerCue, float64(m.visibleLines), limitOf(float64(r.MaxLinesPerCue)))
+		c.add(i, RuleMaxLinesPerCue, float64(m.visibleLines), new(float64(r.MaxLinesPerCue)))
 	}
 }
 
@@ -146,14 +144,14 @@ func (c *checker) speedRules(i int, m measures) {
 	r := c.rules
 	if r.MaxCharactersPerSecond > 0 && m.Characters > 0 {
 		if v := m.CharactersPerSecond(); v > r.MaxCharactersPerSecond {
-			c.add(i, RuleMaxCharactersPerSecond, v, limitOf(r.MaxCharactersPerSecond))
+			c.add(i, RuleMaxCharactersPerSecond, v, new(r.MaxCharactersPerSecond))
 		}
 	}
 	if r.MinDuration > 0 && m.Duration < r.MinDuration.Round(time.Millisecond) {
-		c.add(i, RuleMinDuration, m.Seconds, limitOf(r.MinDuration.Seconds()))
+		c.add(i, RuleMinDuration, m.Seconds, new(r.MinDuration.Seconds()))
 	}
 	if r.MaxDuration > 0 && m.Duration > r.MaxDuration.Round(time.Millisecond) {
-		c.add(i, RuleMaxDuration, m.Seconds, limitOf(r.MaxDuration.Seconds()))
+		c.add(i, RuleMaxDuration, m.Seconds, new(r.MaxDuration.Seconds()))
 	}
 }
 
@@ -163,6 +161,6 @@ func (c *checker) gap(i int, gap time.Duration) {
 		c.add(i, RuleNoOverlap, -timecode.FloatSeconds(gap), nil)
 	}
 	if limit := c.rules.MinGap; limit > 0 && gap >= 0 && gap < limit.Round(time.Millisecond) {
-		c.add(i, RuleMinGap, timecode.FloatSeconds(gap), limitOf(limit.Seconds()))
+		c.add(i, RuleMinGap, timecode.FloatSeconds(gap), new(limit.Seconds()))
 	}
 }

@@ -303,8 +303,8 @@ func OpenCoreTags(text string, open []OpenTag) []OpenTag {
 			open = append(open, OpenTag{Name: name, Tag: tag})
 			continue
 		}
-		for i := len(open) - 1; i >= 0; i-- {
-			if open[i].Name == name {
+		for i, o := range slices.Backward(open) {
+			if o.Name == name {
 				open = slices.Delete(open, i, i+1)
 				break
 			}
