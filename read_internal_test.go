@@ -233,6 +233,12 @@ func TestNegativeTimesAreWrittenAsZero(t *testing.T) {
 			negative, zero := &Subtitle{}, &Subtitle{}
 			require.NoError(t, negative.AddCues(Cue{Start: -2500 * time.Millisecond, End: -1500 * time.Millisecond, Lines: []string{"One"}}, Cue{Start: -500 * time.Millisecond, End: time.Second, Lines: []string{"Two"}}))
 			require.NoError(t, zero.AddCues(Cue{Lines: []string{"One"}}, Cue{End: time.Second, Lines: []string{"Two"}}))
+			if f == DCP {
+				header := model.NewData(model.Field{Key: "IssueDate", Value: "2026-10-12T00:00:00"}) // DCP writes the clock as IssueDate otherwise
+				data := model.NewData(model.Field{Key: "header", Value: header})
+				require.NoError(t, negative.SetFormatData("dcp", data))
+				require.NoError(t, zero.SetFormatData("dcp", data))
+			}
 			assert.Equal(t, writeString(t, f, zero, WriteOptions{}), writeString(t, f, negative, WriteOptions{}))
 		})
 	}
