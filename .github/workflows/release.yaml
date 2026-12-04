@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   version:
-    uses: yama6a/gha/.github/workflows/php-release.yaml@v2
+    uses: yama6a/gha/.github/workflows/semver-release.yaml@v2
     permissions:
       contents: write # the reusable job requests it, although create-release false only reads
     with:
