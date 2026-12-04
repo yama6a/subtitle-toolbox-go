@@ -53,8 +53,8 @@ func (w *writer) content(text, speaker string, inherited Style) (agent string, h
 			c.tag(token)
 		}
 	}
-	for i := len(c.stack) - 1; i >= 0; i-- {
-		if c.stack[i].span != "" {
+	for _, v := range slices.Backward(c.stack) {
+		if v.span != "" {
 			c.b.WriteString("</span>")
 		}
 	}

@@ -328,7 +328,7 @@ func (rd *reader) fields(ev event) (eventFields, error) {
 	if !ok {
 		return eventFields{}, &model.ParseError{Line: ev.number, Msg: `the line "` + ev.line + `" has fewer fields than the Format line of the [Events] section`}
 	}
-	f := eventFields{record: record{names: make([]string, 0, len(all.names)), values: make([]string, 0, len(all.names))}}
+	f := eventFields{names: make([]string, 0, len(all.names)), values: make([]string, 0, len(all.names))}
 	for i, name := range all.names {
 		if !decimal.IsCanonical(name) {
 			f.set(name, all.values[i])

@@ -79,8 +79,8 @@ func (w *markupWalker) text(token string) {
 		w.texts[last].WriteString(decoded)
 	default:
 		w.out = append(w.out, stored{
-			segment: segment{offset: w.offset, hasOffset: w.hasOffset, style: st},
-			fields:  orderedjson.ObjectOf(),
+			offset: w.offset, hasOffset: w.hasOffset, style: st,
+			fields: orderedjson.ObjectOf(),
 		})
 		w.texts = append(w.texts, &strings.Builder{})
 		w.texts[last+1].WriteString(decoded)
@@ -148,8 +148,8 @@ func applyTag(open []openTag, tag string) []openTag {
 		}
 		return append(open, t)
 	}
-	for i := len(open) - 1; i >= 0; i-- {
-		if open[i].name == name {
+	for i, o := range slices.Backward(open) {
+		if o.name == name {
 			return slices.Delete(open, i, i+1)
 		}
 	}

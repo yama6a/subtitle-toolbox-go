@@ -107,7 +107,7 @@ func readEvent(event orderedjson.Value, i int, lk lookups) (caption, *model.Pars
 	}
 	source, _ := formatdata.FromJSON(event).(*model.Data)
 	c := caption{
-		timing:   timing{start: start, end: end, hasEnd: true},
+		start: start, end: end, hasEnd: true,
 		isAppend: !emptyValue(valueOf(event, "aAppend")),
 		segments: segs,
 		data:     data,

@@ -309,8 +309,8 @@ func insertChild(parent, el, before *xmlraw.Node, depth int) {
 // indexFromEnd returns the index of n in nodes, searching from the end, because the nodes that the writer
 // inserts before sit near the end. It returns -1 when n is absent.
 func indexFromEnd(nodes []*xmlraw.Node, n *xmlraw.Node) int {
-	for i := len(nodes) - 1; i >= 0; i-- {
-		if nodes[i] == n {
+	for i, node := range slices.Backward(nodes) {
+		if node == n {
 			return i
 		}
 	}

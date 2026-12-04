@@ -361,7 +361,7 @@ func renderRow(cells map[int]cell) string {
 	for col := 0; col <= last; col++ {
 		c, ok := cells[col]
 		if !ok {
-			c = cell{r: ' ', pen: pen{color: white}}
+			c = cell{r: ' ', color: white}
 		}
 		run := markupcore.Run{Text: string(c.r), Italic: c.italic, Underline: c.underline}
 		if c.color != white {

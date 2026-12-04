@@ -20,7 +20,7 @@ func FuzzApply(f *testing.F) {
 		c := model.Cue{Start: time.Duration(shift) * time.Millisecond, End: 5 * time.Second}
 		c.SetText(text + "\n" + more)
 		at := time.Duration(0)
-		for _, w := range strings.Fields(c.PlainText()) {
+		for w := range strings.FieldsSeq(c.PlainText()) {
 			c.Words = append(c.Words, model.Word{Text: w, Start: at, End: at})
 			at += time.Duration(gap) * time.Millisecond
 		}

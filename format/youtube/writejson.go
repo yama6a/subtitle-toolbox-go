@@ -163,8 +163,10 @@ func (l *jsonLists) storedSegments(fields orderedjson.Value) []stored {
 		if item.Kind() != orderedjson.Object {
 			item = orderedjson.ObjectOf()
 		}
-		s := stored{fields: item}
-		s.text = stringOf(valueOf(item, "utf8"))
+		s := stored{
+			fields: item,
+			text:   stringOf(valueOf(item, "utf8")),
+		}
 		if v := valueOf(item, "tOffsetMs"); v.Kind() == orderedjson.Number {
 			s.offset, s.hasOffset = v.Duration(time.Millisecond)
 		}

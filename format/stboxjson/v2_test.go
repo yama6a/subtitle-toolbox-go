@@ -16,14 +16,12 @@ import (
 	"github.com/yama6a/subtitle-toolbox-go/v5/model"
 )
 
-func confidence(f float64) *float64 { return &f }
-
 func beachCue() model.Cue {
 	return model.Cue{
 		Start: time.Second, End: 5 * time.Second, Lines: []string{"<i>The beach</i> was empty."}, Speaker: "Anna",
 		Words: []model.Word{
 			{Text: "The", Start: time.Second, End: 1200 * time.Millisecond},
-			{Text: "beach", Start: 1200 * time.Millisecond, End: 2 * time.Second, Confidence: confidence(0.93)},
+			{Text: "beach", Start: 1200 * time.Millisecond, End: 2 * time.Second, Confidence: new(0.93)},
 		},
 	}
 }
@@ -70,7 +68,7 @@ func TestWriteVersionErrors(t *testing.T) {
 	t.Parallel()
 
 	nan := beachCue()
-	nan.Words[1].Confidence = confidence(math.NaN())
+	nan.Words[1].Confidence = new(math.NaN())
 	badUTF8 := beachCue()
 	badUTF8.Words[0].Text = "\xff"
 	tests := []struct {

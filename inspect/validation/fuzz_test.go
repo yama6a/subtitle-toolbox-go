@@ -32,7 +32,7 @@ func FuzzCheck(f *testing.F) {
 	rules := validation.Rules{
 		MaxCharactersPerSecond: 20, MaxCharactersPerLine: 42, MaxLinesPerCue: 2, MinDuration: 5 * time.Second / 6, MaxDuration: 7 * time.Second,
 		MinGap: 80 * time.Millisecond, NoOverlap: true, NoEmptyCues: true, NoDoubleSpaces: true, NoLeadingOrTrailingSpaces: true,
-		NoUnbalancedTags: true, DialogueDashStyle: style(model.DialogueDashHyphenSpace), MaxSpeakersPerCue: 2, MaxWordsPerMinute: 180,
+		NoUnbalancedTags: true, DialogueDashStyle: new(model.DialogueDashHyphenSpace), MaxSpeakersPerCue: 2, MaxWordsPerMinute: 180,
 		MinDurationPerWord: 300 * time.Millisecond, AllowedCharacters: "[A-Za-z]", NoAllCapsLines: true, RequireCues: true,
 		NoNegativeDuration: true,
 	}

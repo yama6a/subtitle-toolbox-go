@@ -273,7 +273,7 @@ func encodeGSI(gsi map[string]string) ([]byte, []Replacement) {
 func longestRow(cues []set, cct string) int {
 	longest := 0
 	for _, st := range cues {
-		for _, row := range bytes.Split(textBytes(st.blocks), []byte{newRow}) {
+		for row := range bytes.SplitSeq(textBytes(st.blocks), []byte{newRow}) {
 			n := 0
 			for _, c := range row {
 				if c >= 0x20 && c <= 0x7F || c >= 0xA0 && (cct != "00" || c <= 0xC0 || c >= 0xD0) {

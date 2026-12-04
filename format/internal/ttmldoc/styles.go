@@ -147,12 +147,13 @@ func normalizeColor(color string) string {
 		return "#" + m[1]
 	}
 	if m := rgbColorRegexp.FindStringSubmatch(color); m != nil {
-		hex := "#"
+		var hex strings.Builder
+		hex.WriteString("#")
 		for _, channel := range m[1:4] {
 			n, _ := strconv.Atoi(channel)
-			hex += fmt.Sprintf("%02x", min(n, 255))
+			fmt.Fprintf(&hex, "%02x", min(n, 255))
 		}
-		return hex
+		return hex.String()
 	}
 	hex, _ := markupcore.NamedColor(color, false)
 	return hex

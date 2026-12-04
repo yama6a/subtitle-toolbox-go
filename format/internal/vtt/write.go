@@ -47,15 +47,16 @@ type Writer struct {
 
 // Header returns the signature line and the header text lines of file, without a line end at the end.
 func Header(file *model.Data) string {
-	out := signature
+	var out strings.Builder
+	out.WriteString(signature)
 	if text, _ := file.String("header"); text != "" {
-		out += " " + text
+		out.WriteString(" " + text)
 	}
 	lines, _ := file.Strings("headerLines")
 	for _, l := range lines {
-		out += "\n" + l
+		out.WriteString("\n" + l)
 	}
-	return out
+	return out.String()
 }
 
 // FileBlocks returns the REGION and STYLE blocks of file.

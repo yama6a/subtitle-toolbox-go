@@ -53,15 +53,13 @@ func FuzzParse(f *testing.F) {
 
 	f.Fuzz(func(t *testing.T, content []byte) {
 		if _, err := xmlraw.Parse(bytes.NewReader(content), xmlraw.ParseOptions{Recover: true}); err != nil {
-			var serr *xmlraw.SyntaxError
-			if !errors.As(err, &serr) {
+			if _, ok := errors.AsType[*xmlraw.SyntaxError](err); !ok {
 				t.Fatalf("recover mode returned %v, which is no *SyntaxError", err)
 			}
 		}
 		doc, err := xmlraw.Parse(bytes.NewReader(content), xmlraw.ParseOptions{})
 		if err != nil {
-			var serr *xmlraw.SyntaxError
-			if !errors.As(err, &serr) {
+			if _, ok := errors.AsType[*xmlraw.SyntaxError](err); !ok {
 				t.Fatalf("Parse returned %v, which is no *SyntaxError", err)
 			}
 			return

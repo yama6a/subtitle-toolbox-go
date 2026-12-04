@@ -177,7 +177,7 @@ func (lr *lineReader) timeline() []cea708.Frame {
 		triplets := lr.packets[i].triplets
 		j := i + 1
 		for ; j < len(lr.packets) && lr.packets[j].frame == lr.packets[i].frame; j++ {
-			triplets = append(triplets[:len(triplets):len(triplets)], lr.packets[j].triplets...)
+			triplets = append(slices.Clip(triplets), lr.packets[j].triplets...)
 		}
 		out = append(out, cea708.Frame{Time: lr.fps.Duration(lr.packets[i].frame), Triplets: triplets})
 		i = j

@@ -137,8 +137,7 @@ func (p *parser) fail(msg string) error {
 }
 
 func (p *parser) syntaxError(err error) error {
-	var serr *xml.SyntaxError
-	if errors.As(err, &serr) {
+	if serr, ok := errors.AsType[*xml.SyntaxError](err); ok {
 		return &SyntaxError{Line: p.line(), Msg: serr.Msg}
 	}
 	return p.fail(strings.TrimPrefix(err.Error(), "xml: "))

@@ -36,8 +36,6 @@ func subtitle(cues ...model.Cue) *model.Subtitle {
 	return &s
 }
 
-func ptr[T any](v T) *T { return &v }
-
 func load(t *testing.T, rel string) *model.Subtitle {
 	t.Helper()
 
@@ -98,7 +96,7 @@ func TestOfFourCueFile(t *testing.T) {
 	assert.Equal(t, 26, got.WordCount)
 	assert.Equal(t, 123, got.CharacterCount)
 	assert.Equal(t, 9*time.Second, got.TotalDisplayTime)
-	assert.Equal(t, ptr(11*time.Second), got.Span)
+	assert.Equal(t, new(11*time.Second), got.Span)
 	assertRange(t, stats.Range{Min: 38 / 3.5, Average: (12 + 18.4 + 15 + 38/3.5) / 4, Max: 18.4}, got.CharactersPerSecond)
 	assertRange(t, stats.Range{Min: 8 / 3.5 * 60, Average: (150 + 240 + 180 + 8/3.5*60) / 4, Max: 240}, got.WordsPerMinute)
 	assertRange(t, stats.Range{Min: 15, Average: 20.5, Max: 26}, got.CharactersPerLine)
@@ -128,7 +126,7 @@ func TestOfOneCueWithoutText(t *testing.T) {
 
 	assert.Equal(t, 1, got.CueCount)
 	assert.Equal(t, 2*time.Second, got.TotalDisplayTime)
-	assert.Equal(t, ptr(2*time.Second), got.Span)
+	assert.Equal(t, new(2*time.Second), got.Span)
 	assert.Nil(t, got.Gaps)
 	assert.Nil(t, got.CharactersPerSecond)
 	assert.Nil(t, got.WordsPerMinute)
@@ -145,7 +143,7 @@ func TestOfCuesWithoutTextCountOnlyAsCuesAndInTimes(t *testing.T) {
 	assert.Equal(t, 2, got.WordCount)
 	assert.Equal(t, 7, got.CharacterCount)
 	assert.Equal(t, 7*time.Second, got.TotalDisplayTime)
-	assert.Equal(t, ptr(9*time.Second), got.Span)
+	assert.Equal(t, new(9*time.Second), got.Span)
 	assertRange(t, stats.Range{Min: 3.5, Average: 3.5, Max: 3.5}, got.CharactersPerSecond)
 	assertRange(t, stats.Range{Min: 60, Average: 60, Max: 60}, got.WordsPerMinute)
 	assertRange(t, stats.Range{Min: 7, Average: 7, Max: 7}, got.CharactersPerLine)
@@ -162,7 +160,7 @@ func TestOfCountsImageCuesWithoutLinesAsCuesWithoutText(t *testing.T) {
 
 	assert.Equal(t, 3, got.CueCount)
 	assert.Equal(t, 3*time.Second, got.TotalDisplayTime)
-	assert.Equal(t, ptr(5*time.Second), got.Span)
+	assert.Equal(t, new(5*time.Second), got.Span)
 	assert.Equal(t, 6, got.CharacterCount)
 	assertDurationRange(t, &stats.DurationRange{Min: time.Second, Average: time.Second, Max: time.Second}, got.Gaps)
 }
@@ -183,7 +181,7 @@ func TestOfCueThatEndsBeforeItStarts(t *testing.T) {
 	got := stats.Of(subtitle(cue(1, 3, "A"), cue(5, 4, "B"), cue(6, 7, "C")))
 
 	assert.Equal(t, 2*time.Second, got.TotalDisplayTime)
-	assert.Equal(t, ptr(6*time.Second), got.Span)
+	assert.Equal(t, new(6*time.Second), got.Span)
 	assertRange(t, stats.Range{Min: 0.5, Average: 0.75, Max: 1}, got.CharactersPerSecond)
 	assertDurationRange(t, &stats.DurationRange{Min: 2 * time.Second, Average: 2 * time.Second, Max: 2 * time.Second}, got.Gaps)
 }

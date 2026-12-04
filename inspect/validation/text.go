@@ -45,7 +45,7 @@ func (c *checker) tagAndSpeakerRules(i int, m measures) {
 	}
 	if r.MaxSpeakersPerCue > 0 {
 		if n := speakers(m.raw, m.speaker, m.text); n > r.MaxSpeakersPerCue {
-			c.add(i, RuleMaxSpeakersPerCue, float64(n), limitOf(float64(r.MaxSpeakersPerCue)))
+			c.add(i, RuleMaxSpeakersPerCue, float64(n), new(float64(r.MaxSpeakersPerCue)))
 		}
 	}
 }
@@ -57,12 +57,12 @@ func (c *checker) wordRules(i int, m measures) {
 	}
 	if r.MaxWordsPerMinute > 0 {
 		if v := m.WordsPerMinute(); v > r.MaxWordsPerMinute {
-			c.add(i, RuleMaxWordsPerMinute, v, limitOf(r.MaxWordsPerMinute))
+			c.add(i, RuleMaxWordsPerMinute, v, new(r.MaxWordsPerMinute))
 		}
 	}
 	if limit := r.MinDurationPerWord; limit > 0 {
 		if need := int64(math.Round(limit.Seconds() * float64(len(m.Words)) * 1000)); m.Duration.Milliseconds() < need {
-			c.add(i, RuleMinDurationPerWord, m.Seconds/float64(len(m.Words)), limitOf(limit.Seconds()))
+			c.add(i, RuleMinDurationPerWord, m.Seconds/float64(len(m.Words)), new(limit.Seconds()))
 		}
 	}
 }
@@ -205,8 +205,8 @@ func unclosed(names []string) int {
 }
 
 func lastIndex(names []string, name string) int {
-	for k := len(names) - 1; k >= 0; k-- {
-		if names[k] == name {
+	for k, name0 := range slices.Backward(names) {
+		if name0 == name {
 			return k
 		}
 	}

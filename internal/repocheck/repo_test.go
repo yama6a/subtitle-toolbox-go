@@ -437,8 +437,7 @@ func linkedModules(ctx context.Context) ([]string, error) {
 	cmd.Dir = moduleRoot
 	out, err := cmd.Output()
 	if err != nil {
-		var exitErr *exec.ExitError
-		if errors.As(err, &exitErr) {
+		if exitErr, ok := errors.AsType[*exec.ExitError](err); ok {
 			return nil, fmt.Errorf("go list: %w: %s", err, bytes.TrimSpace(exitErr.Stderr))
 		}
 		return nil, fmt.Errorf("go list: %w", err)

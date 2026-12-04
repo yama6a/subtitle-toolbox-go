@@ -526,8 +526,7 @@ func (r *reader) orderedTimes(p *xmlraw.Node, iv interval) (time.Duration, time.
 		return start, end, nil
 	}
 	start, end, err := r.st.OrderedTimes(start, end, p.Line, r.paragraph, xmlLines(p), true)
-	var perr *model.ParseError
-	if errors.As(err, &perr) {
+	if perr, ok := errors.AsType[*model.ParseError](err); ok {
 		return 0, 0, perr
 	}
 	return start, end, nil

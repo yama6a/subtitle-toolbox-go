@@ -3,6 +3,7 @@ package ebustl_test
 import (
 	"bytes"
 	"cmp"
+	"maps"
 	"strings"
 	"testing"
 	"time"
@@ -24,9 +25,7 @@ var gsiOffsets = map[string][2]int{
 func gsiBlock(fields map[string]string) []byte {
 	block := bytes.Repeat([]byte{' '}, 1024)
 	values := map[string]string{"CPN": "850", "DFC": "STL25.01", "DSC": "1", "CCT": "00", "LC": "09"}
-	for k, v := range fields {
-		values[k] = v
-	}
+	maps.Copy(values, fields)
 	for k, v := range values {
 		o := gsiOffsets[k]
 		copy(block[o[0]:o[0]+o[1]], strings.Repeat(" ", o[1]))

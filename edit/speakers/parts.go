@@ -2,6 +2,7 @@ package speakers
 
 import (
 	"regexp"
+	"slices"
 	"strings"
 
 	"github.com/yama6a/subtitle-toolbox-go/v5/internal/markupcore"
@@ -119,8 +120,8 @@ func (st *splitter) track(tok string) {
 
 func (st *splitter) untrack(tok string) {
 	if m := closeStyleTag.FindStringSubmatch(tok); m != nil {
-		for i := len(st.open) - 1; i >= 0; i-- {
-			if st.open[i].name == m[1] {
+		for i, v := range slices.Backward(st.open) {
+			if v.name == m[1] {
 				st.open = append(st.open[:i], st.open[i+1:]...)
 				break
 			}
@@ -130,8 +131,8 @@ func (st *splitter) untrack(tok string) {
 
 func (st *splitter) closing() string {
 	var b strings.Builder
-	for i := len(st.open) - 1; i >= 0; i-- {
-		b.WriteString("</" + st.open[i].name + ">")
+	for _, v := range slices.Backward(st.open) {
+		b.WriteString("</" + v.name + ">")
 	}
 	return b.String()
 }

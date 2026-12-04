@@ -4,6 +4,7 @@ import (
 	"context"
 	"slices"
 	"strconv"
+	"strings"
 	"time"
 
 	stbox "github.com/yama6a/subtitle-toolbox-go/v5"
@@ -167,17 +168,18 @@ func (s *syncCommand) process(_ context.Context, r *runner, in *input) error {
 		return err
 	}
 	label := in.label()
-	text := label + ": scale " + formatDecimals(rep.Scale, scaleDecimals) + ", offset " + formatNumber(rep.Offset.Seconds()) +
-		" s, score " + formatDecimals(rep.Score, scoreDecimals) + "\n"
+	var text strings.Builder
+	text.WriteString(label + ": scale " + formatDecimals(rep.Scale, scaleDecimals) + ", offset " + formatNumber(rep.Offset.Seconds()) +
+		" s, score " + formatDecimals(rep.Score, scoreDecimals) + "\n")
 	if len(rep.Segments) > 1 {
 		for _, seg := range rep.Segments {
-			text += label + ": from " + formatNumber(seg.From.Seconds()) + " s: offset " + formatNumber(seg.Offset.Seconds()) + " s\n"
+			text.WriteString(label + ": from " + formatNumber(seg.From.Seconds()) + " s: offset " + formatNumber(seg.Offset.Seconds()) + " s\n")
 		}
 	}
 	if rep.Score < lowScore {
-		text += label + ": the score is below " + formatNumber(lowScore) + ", so the files likely do not match.\n"
+		text.WriteString(label + ": the score is below " + formatNumber(lowScore) + ", so the files likely do not match.\n")
 	}
-	r.c.err(text)
+	r.c.err(text.String())
 	return s.out.write(r, in, nil)
 }
 

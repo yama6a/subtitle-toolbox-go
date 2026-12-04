@@ -136,10 +136,10 @@ func TestOptionsOnRealFiles(t *testing.T) {
 		{"text only", diff.Options{TextOnly: true}, []want{
 			{text, 3, 3}, {text, 5, 5}, {added, -1, 6}, {removed, 7, -1}, {text, 8, 8}, {text, 9, 9}, {text, 10, 10}, {added, -1, 12},
 		}},
-		{"tolerance 250 ms", diff.Options{TimeTolerance: tolerance(250 * time.Millisecond)}, []want{
+		{"tolerance 250 ms", diff.Options{TimeTolerance: new(250 * time.Millisecond)}, []want{
 			{text, 3, 3}, {both, 5, 5}, {added, -1, 6}, {removed, 7, -1}, {both, 8, 8}, {text, 9, 9}, {text, 10, 10}, {added, -1, 12},
 		}},
-		{"tolerance 0", diff.Options{TimeTolerance: tolerance(0)}, []want{
+		{"tolerance 0", diff.Options{TimeTolerance: new(time.Duration(0))}, []want{
 			{timing, 1, 1},
 			{text, 3, 3},
 			{both, 5, 5},
@@ -509,10 +509,10 @@ func TestOptionsValidate(t *testing.T) {
 		wantMsg string
 	}{
 		{"zero value", diff.Options{}, ""},
-		{"zero tolerance", diff.Options{TimeTolerance: tolerance(0)}, ""},
-		{"large tolerance", diff.Options{TimeTolerance: tolerance(time.Hour)}, ""},
-		{"negative tolerance", diff.Options{TimeTolerance: tolerance(-100 * time.Millisecond)}, "the time tolerance must not be negative, got -0.1"},
-		{"negative tolerance of one millisecond", diff.Options{TimeTolerance: tolerance(-time.Millisecond)}, "the time tolerance must not be negative, got -0.001"},
+		{"zero tolerance", diff.Options{TimeTolerance: new(time.Duration(0))}, ""},
+		{"large tolerance", diff.Options{TimeTolerance: new(time.Hour)}, ""},
+		{"negative tolerance", diff.Options{TimeTolerance: new(-100 * time.Millisecond)}, "the time tolerance must not be negative, got -0.1"},
+		{"negative tolerance of one millisecond", diff.Options{TimeTolerance: new(-time.Millisecond)}, "the time tolerance must not be negative, got -0.001"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

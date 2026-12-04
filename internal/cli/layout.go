@@ -28,11 +28,12 @@ func table(rows [][]string, indent, gap int) string {
 	}
 	var b strings.Builder
 	for _, row := range rows {
-		prefix := strings.Repeat(" ", indent)
+		var prefix strings.Builder
+		prefix.WriteString(strings.Repeat(" ", indent))
 		for i, cell := range row[:len(row)-1] {
-			prefix += cell + strings.Repeat(" ", widths[i]+gap-len(cell))
+			prefix.WriteString(cell + strings.Repeat(" ", widths[i]+gap-len(cell)))
 		}
-		b.WriteString(wrapWords(strings.Split(row[len(row)-1], " "), prefix, strings.Repeat(" ", len(prefix))))
+		b.WriteString(wrapWords(strings.Split(row[len(row)-1], " "), prefix.String(), strings.Repeat(" ", len(prefix.String()))))
 	}
 	return b.String()
 }

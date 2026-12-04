@@ -1,6 +1,7 @@
 package ass
 
 import (
+	"slices"
 	"strconv"
 
 	"github.com/yama6a/subtitle-toolbox-go/v5/model"
@@ -45,8 +46,8 @@ func (r *record) field(name string) (string, bool) {
 
 // lastField returns the value of the last name that equals name without ASCII case.
 func (r *record) lastField(name string) string {
-	for i := len(r.names) - 1; i >= 0; i-- {
-		if equalFold(r.names[i], name) {
+	for i, v := range slices.Backward(r.names) {
+		if equalFold(v, name) {
 			return r.values[i]
 		}
 	}

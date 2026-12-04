@@ -65,8 +65,6 @@ func vttData() *model.Data {
 	return d
 }
 
-func ptr(s string) *string { return &s }
-
 // Adapted from SpeakerLabelsTest::testToPrefixFile, testToDialogueDashesFile, testToColoursFile and testFromPrefixFile.
 func TestApplyFixtures(t *testing.T) {
 	t.Parallel()
@@ -182,8 +180,8 @@ func TestStyles(t *testing.T) {
 	}{
 		{"prefix upper case", "<v Anna>Where were you?", prefix, []string{"ANNA: Where were you?"}},
 		{"prefix name as it is", "<v Anna>Where were you?", speakers.Options{Style: speakers.StylePrefix, KeepNameCase: true}, []string{"Anna: Where were you?"}},
-		{"prefix own separator", "<v Anna>Where?", speakers.Options{Style: speakers.StylePrefix, Separator: ptr(" - ")}, []string{"ANNA - Where?"}},
-		{"prefix empty separator", "<v Anna>Where?", speakers.Options{Style: speakers.StylePrefix, Separator: ptr("")}, []string{"ANNAWhere?"}},
+		{"prefix own separator", "<v Anna>Where?", speakers.Options{Style: speakers.StylePrefix, Separator: new(" - ")}, []string{"ANNA - Where?"}},
+		{"prefix empty separator", "<v Anna>Where?", speakers.Options{Style: speakers.StylePrefix, Separator: new("")}, []string{"ANNAWhere?"}},
 		{"prefix accented name", "<v Zoë>Ja.", prefix, []string{"ZOË: Ja."}},
 		{"prefix escaped name", "<v Tom &amp; Jerry>Hi.", prefix, []string{"TOM &amp; JERRY: Hi."}},
 		{"prefix speaker over two lines", "<v Anna>Where are\nyou going?", prefix, []string{"ANNA: Where are", "you going?"}},
