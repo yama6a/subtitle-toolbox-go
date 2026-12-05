@@ -17,7 +17,7 @@ RUN --mount=type=cache,target=/root/.cache/go-build,id=go-build-$TARGETARCH \
 
 # Alpine packages the standard models of 67 languages only. The fast models of all languages take 355 MB,
 # the standard models 1,014 MB. The commit pins the content.
-FROM --platform=$BUILDPLATFORM alpine:3@sha256:00bf191114badd78fb4f7e6bf660e95a73979d7c7dffe2a36b4a089ccbc017c8 AS tessdata
+FROM --platform=$BUILDPLATFORM alpine:3@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS tessdata
 ARG TESSDATA_COMMIT=87416418657359cb625c412a48b6e1d6d41c29bd
 RUN apk add --no-cache git
 WORKDIR /tessdata
@@ -28,7 +28,7 @@ RUN git init -q . \
     && git checkout -q FETCH_HEAD \
     && rm -rf .git
 
-FROM alpine:3@sha256:00bf191114badd78fb4f7e6bf660e95a73979d7c7dffe2a36b4a089ccbc017c8
+FROM alpine:3@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 RUN apk upgrade --no-cache \
     && apk add --no-cache tesseract-ocr
 COPY --from=tessdata /tessdata/*.traineddata /usr/share/tessdata/
