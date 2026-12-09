@@ -1,6 +1,6 @@
 module github.com/yama6a/subtitle-toolbox-go/v5
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/Eyevinn/mp4ff v0.64.0
