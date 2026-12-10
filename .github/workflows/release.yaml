@@ -44,7 +44,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           # renovate: datasource=github-releases depName=goreleaser/nfpm
-          NFPM_VERSION: v2.49.0
+          NFPM_VERSION: v2.49.1
         run: |
           gh api -H 'Accept: application/vnd.github.raw' 'repos/yama6a/gha/contents/scripts/retry.sh?ref=v2' > "$RUNNER_TEMP/retry.sh"
           source "$RUNNER_TEMP/retry.sh"
