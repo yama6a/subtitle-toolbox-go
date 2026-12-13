@@ -4,7 +4,7 @@
 set -euo pipefail
 
 # Renovate updates this pin through the custom manager in renovate.json5.
-gorelease=golang.org/x/exp/cmd/gorelease@v0.0.0-20261206190424-7640f1e0f9bf
+gorelease=golang.org/x/exp/cmd/gorelease@v0.0.0-20261211212107-2c960c75c82f
 
 # A missing or double release label is the job of the release label check, so it counts as none here.
 label="$(jq -r '[.[] | select(IN("major", "minor", "patch", "skip-release"))]

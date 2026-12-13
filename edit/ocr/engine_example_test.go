@@ -43,7 +43,9 @@ func (e webEngine) Recognize(ctx context.Context, im model.Image, language ocr.L
 
 func ExampleEngine() {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		_ = json.NewEncoder(w).Encode(map[string][]string{"lines": {"language " + r.URL.Query().Get("lang")}})
+		if err := json.NewEncoder(w).Encode(map[string][]string{"lines": {"language " + r.URL.Query().Get("lang")}}); err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+		}
 	}))
 	defer server.Close()
 
