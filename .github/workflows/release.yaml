@@ -80,8 +80,6 @@ jobs:
     with:
       dockerfile: .build/Dockerfile
       version: ${{ needs.version.outputs.version }}
-      build-args: |
-        VERSION=${{ needs.version.outputs.version }}
       moving-tags: true
       create-release: false
 
@@ -96,8 +94,6 @@ jobs:
     with:
       dockerfile: .build/tesseract.Dockerfile
       version: ${{ needs.version.outputs.version }}
-      build-args: |
-        VERSION=${{ needs.version.outputs.version }}
       moving-tags: true
       tag-suffix: -tesseract
       create-release: false
