@@ -1,6 +1,6 @@
 # The image of .build/Dockerfile plus Tesseract with the fast models of every language, released with a -tesseract tag suffix.
 # Build on the builder's native arch and cross-compile to the target, so the arm64 image needs no QEMU.
-FROM --platform=$BUILDPLATFORM golang:1.27-alpine@sha256:e721a25341dede69b3663852da9a94e5e0fba7441ec4408b562b50aff5a41523 AS build
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine@sha256:5f45016684b61f62471a0fb44e9f5db16a4583df2cd2897c8e601123415c124d AS build
 ARG TARGETOS TARGETARCH
 ARG VERSION=dev
 
@@ -17,7 +17,7 @@ RUN --mount=type=cache,target=/root/.cache/go-build,id=go-build-$TARGETARCH \
 
 # Alpine packages the standard models of 67 languages only. The fast models of all languages take 355 MB,
 # the standard models 1,014 MB. The commit pins the content.
-FROM --platform=$BUILDPLATFORM alpine:3@sha256:5cae533270ab7301a6d13ec3c452b0c9e5b5072dd042cd66a03b3d870b7ee0f1 AS tessdata
+FROM --platform=$BUILDPLATFORM alpine:3@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS tessdata
 ARG TESSDATA_COMMIT=87416418657359cb625c412a48b6e1d6d41c29bd
 RUN apk add --no-cache git
 WORKDIR /tessdata
@@ -28,7 +28,7 @@ RUN git init -q . \
     && git checkout -q FETCH_HEAD \
     && rm -rf .git
 
-FROM alpine:3@sha256:5cae533270ab7301a6d13ec3c452b0c9e5b5072dd042cd66a03b3d870b7ee0f1
+FROM alpine:3@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 RUN apk upgrade --no-cache \
     && apk add --no-cache tesseract-ocr
 COPY --from=tessdata /tessdata/*.traineddata /usr/share/tessdata/
