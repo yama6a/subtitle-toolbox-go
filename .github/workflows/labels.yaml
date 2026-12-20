@@ -18,7 +18,7 @@ jobs:
     name: release label
     runs-on: ubuntu-26.04-arm
     steps:
-      - uses: yama6a/gha/.github/actions/release-label@v2
+      - uses: pontiki-ab/gha/.github/actions/release-label@v2
 
   version-check:
     name: version check
