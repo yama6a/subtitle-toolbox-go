@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   go:
-    uses: yama6a/gha/.github/workflows/go-ci.yaml@v2
+    uses: pontiki-ab/gha/.github/workflows/go-ci.yaml@v2
 
   cross-compile:
     runs-on: ubuntu-26.04-arm
@@ -124,14 +124,14 @@ jobs:
           STBOX_REQUIRE_TESSERACT: '1'
 
   docker:
-    uses: yama6a/gha/.github/workflows/docker-build-check.yaml@v2
+    uses: pontiki-ab/gha/.github/workflows/docker-build-check.yaml@v2
     with:
       dockerfile: .build/Dockerfile
       build-args: VERSION=0.0.0-ci
       smoke-test: .build/smoke-test.sh 0.0.0-ci files docker run --rm -v "$PWD/testdata:/work/files:ro" "$IMAGE"
 
   docker-tesseract:
-    uses: yama6a/gha/.github/workflows/docker-build-check.yaml@v2
+    uses: pontiki-ab/gha/.github/workflows/docker-build-check.yaml@v2
     with:
       dockerfile: .build/tesseract.Dockerfile
       build-args: VERSION=0.0.0-ci
@@ -141,7 +141,7 @@ jobs:
     runs-on: ubuntu-26.04-arm
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: yama6a/gha/.github/actions/shell-checks@v2
+      - uses: pontiki-ab/gha/.github/actions/shell-checks@v2
         with:
           paths: .build/*.sh
 
@@ -149,4 +149,4 @@ jobs:
     runs-on: ubuntu-26.04-arm
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: yama6a/gha/.github/actions/yaml-checks@v2
+      - uses: pontiki-ab/gha/.github/actions/yaml-checks@v2

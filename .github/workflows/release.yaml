@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   version:
-    uses: yama6a/gha/.github/workflows/semver-release.yaml@v2
+    uses: pontiki-ab/gha/.github/workflows/semver-release.yaml@v2
     permissions:
       contents: write # the reusable job requests it, although create-release false only reads
     with:
@@ -46,7 +46,7 @@ jobs:
           # renovate: datasource=github-releases depName=goreleaser/nfpm
           NFPM_VERSION: v2.49.2
         run: |
-          gh api -H 'Accept: application/vnd.github.raw' 'repos/yama6a/gha/contents/scripts/retry.sh?ref=v2' > "$RUNNER_TEMP/retry.sh"
+          gh api -H 'Accept: application/vnd.github.raw' 'repos/pontiki-ab/gha/contents/scripts/retry.sh?ref=v2' > "$RUNNER_TEMP/retry.sh"
           source "$RUNNER_TEMP/retry.sh"
           mkdir "$RUNNER_TEMP/nfpm"
           retry_release_download goreleaser/nfpm "$NFPM_VERSION" "$RUNNER_TEMP/nfpm" "nfpm_${NFPM_VERSION#v}_Linux_arm64.tar.gz" checksums.txt
@@ -71,7 +71,7 @@ jobs:
 
   image:
     needs: [version, archives]
-    uses: yama6a/gha/.github/workflows/docker-build-release.yaml@v2
+    uses: pontiki-ab/gha/.github/workflows/docker-build-release.yaml@v2
     permissions:
       contents: write # requested by the reusable job, which creates no release here
       packages: write # or the image push fails with permission_denied
@@ -85,7 +85,7 @@ jobs:
 
   image-tesseract:
     needs: [version, archives]
-    uses: yama6a/gha/.github/workflows/docker-build-release.yaml@v2
+    uses: pontiki-ab/gha/.github/workflows/docker-build-release.yaml@v2
     permissions:
       contents: write # requested by the reusable job, which creates no release here
       packages: write # or the image push fails with permission_denied
@@ -116,7 +116,7 @@ jobs:
         with:
           subject-path: dist/*
       - name: Tag and release with the archives
-        uses: yama6a/gha/.github/actions/gh-release@v2
+        uses: pontiki-ab/gha/.github/actions/gh-release@v2
         with:
           tag: ${{ needs.version.outputs.tag }}
           target: ${{ github.sha }}
