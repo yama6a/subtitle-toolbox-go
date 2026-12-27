@@ -15,7 +15,7 @@ if [ "$label" = none ]; then
   exit 0
 fi
 
-tag="$(git tag -l 'v*' --sort=-v:refname | grep -m 1 -E '^v[0-9]+\.[0-9]+\.[0-9]+$' || true)"
+tag="$(grep -m 1 -E '^v[0-9]+\.[0-9]+\.[0-9]+$' < <(git tag -l 'v*' --sort=-v:refname) || true)"
 if [ -z "$tag" ]; then
   echo "gorelease: no v* release tag found. Check out with fetch-depth: 0 so the tags are there." >&2
   exit 1
