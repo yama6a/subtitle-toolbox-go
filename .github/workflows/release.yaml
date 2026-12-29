@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   version:
-    uses: pontiki-ab/gha/.github/workflows/semver-release.yaml@173eda1bef84f8de9c91305de587ab16fd5c02f4 # v2.3.0
+    uses: pontiki-ab/gha/.github/workflows/semver-release.yaml@f24bd599b11c086fde5162e8d565be9c7029e945 # v2.9.0
     permissions:
       contents: write # the reusable job requests it, although create-release false only reads
     with:
@@ -71,7 +71,7 @@ jobs:
 
   image:
     needs: [version, archives]
-    uses: pontiki-ab/gha/.github/workflows/docker-build-release.yaml@173eda1bef84f8de9c91305de587ab16fd5c02f4 # v2.3.0
+    uses: pontiki-ab/gha/.github/workflows/docker-build-release.yaml@f24bd599b11c086fde5162e8d565be9c7029e945 # v2.9.0
     permissions:
       contents: write # requested by the reusable job, which creates no release here
       packages: write # or the image push fails with permission_denied
@@ -85,7 +85,7 @@ jobs:
 
   image-tesseract:
     needs: [version, archives]
-    uses: pontiki-ab/gha/.github/workflows/docker-build-release.yaml@173eda1bef84f8de9c91305de587ab16fd5c02f4 # v2.3.0
+    uses: pontiki-ab/gha/.github/workflows/docker-build-release.yaml@f24bd599b11c086fde5162e8d565be9c7029e945 # v2.9.0
     permissions:
       contents: write # requested by the reusable job, which creates no release here
       packages: write # or the image push fails with permission_denied
@@ -116,7 +116,7 @@ jobs:
         with:
           subject-path: dist/*
       - name: Tag and release with the archives
-        uses: pontiki-ab/gha/.github/actions/gh-release@173eda1bef84f8de9c91305de587ab16fd5c02f4 # v2.3.0
+        uses: pontiki-ab/gha/.github/actions/gh-release@f24bd599b11c086fde5162e8d565be9c7029e945 # v2.9.0
         with:
           tag: ${{ needs.version.outputs.tag }}
           target: ${{ github.sha }}
