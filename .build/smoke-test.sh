@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs stbox once per feature that depends on how it was built: the version stamp, the code page tables, the ARIB tables and the glyph OCR engine.
-# With SMOKE_TESSERACT=1 it also reads a PGS file with Tesseract.
+# With SMOKE_TESSERACT=1 it also reads a Russian and a German PGS file with Tesseract.
 # Usage: .build/smoke-test.sh <expected version> <testdata dir as stbox sees it> <stbox command...>
 set -euo pipefail
 
@@ -32,13 +32,20 @@ if ! grep -q 'Bergen' <<< "$srt"; then
   exit 1
 fi
 
-if [ "${SMOKE_TESSERACT:-}" = 1 ]; then
-  srt=$("$@" convert "$files/pgs/text_cyrillic_1080p.sup" --ocr --ocr-engine tesseract --ocr-language rus --to srt --output -)
-  word=$(printf '\xd0\x91\xd0\xb5\xd1\x80\xd0\xb3\xd0\xb5\xd0\xbd')
-  if ! grep -q "$word" <<< "$srt"; then
+# tesseract_reads <file> <language> <word> fails unless Tesseract reads the word from the PGS file.
+tesseract_reads() {
+  local srt
+  srt=$("${stbox[@]}" convert "$files/pgs/$1" --ocr --ocr-engine tesseract --ocr-language "$2" --to srt --output -)
+  if ! grep -q "$3" <<< "$srt"; then
     printf 'convert --ocr printed:\n%s\n' "$srt" >&2
     exit 1
   fi
+}
+
+if [ "${SMOKE_TESSERACT:-}" = 1 ]; then
+  stbox=("$@")
+  tesseract_reads text_cyrillic_1080p.sup rus "$(printf '\xd0\x91\xd0\xb5\xd1\x80\xd0\xb3\xd0\xb5\xd0\xbd')"
+  tesseract_reads text_german_1080p.sup deu "$(printf 'B\xc3\xa4ckerei')"
 fi
 
 echo "smoke test passed: $version"

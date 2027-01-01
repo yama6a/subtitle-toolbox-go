@@ -27,6 +27,15 @@
       managerFilePatterns: ["/^\\.github/workflows/release\\.yaml$/"],
       matchStrings: ["# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n\\s+\\w+: (?<currentValue>v\\S+)"],
     },
+    // The tessdata_fast commit in tesseract.Dockerfile sits under a "renovate:" comment that names the branch.
+    // Renovate reads the branch as currentValue and moves the commit in currentDigest to the head of that branch.
+    {
+      customType: "regex",
+      managerFilePatterns: ["/^\\.build/tesseract\\.Dockerfile$/"],
+      matchStrings: [
+        "#\\s*renovate:\\s*datasource=(?<datasource>\\S+) depName=(?<depName>\\S+) branch=(?<currentValue>\\S+)\\s+ARG \\S+_COMMIT=(?<currentDigest>[0-9a-f]{40})",
+      ],
+    },
   ],
 
   packageRules: [],

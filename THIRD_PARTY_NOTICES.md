@@ -6805,7 +6805,7 @@ That's all there is to it!
 
 - Project: <https://github.com/tesseract-ocr/tessdata_fast>
 - Licence: Apache-2.0
-- Checked at: `87416418657359cb625c412a48b6e1d6d41c29bd`
+- Checked at: the commit in `TESSDATA_COMMIT` of `.build/tesseract.Dockerfile`. Renovate moves it to the head of `main`
 - Data used: the `*.traineddata` fast models of every language
 
 Only the `-tesseract` container image contains these models. The image carries this licence in `/usr/share/doc/tessdata_fast/LICENSE`.
