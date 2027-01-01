@@ -271,7 +271,7 @@ func TestWriteRoundTripsFixtures(t *testing.T) {
 	require.NoError(t, err)
 	require.NotEmpty(t, files)
 	require.Len(t, fixing, 4)
-	byteForByte := map[string]bool{"text_1080p.sup": true, "text_cyrillic_1080p.sup": true}
+	byteForByte := map[string]bool{"text_1080p.sup": true, "text_cyrillic_1080p.sup": true, "text_german_1080p.sup": true}
 	for _, name := range fixing {
 		byteForByte[filepath.Base(name)] = true
 	}

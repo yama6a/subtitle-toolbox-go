@@ -50,7 +50,7 @@ func TestDetectFindsEveryFixture(t *testing.T) {
 
 	files, err := filepath.Glob(testfiles.Path(t, "pgs/*.sup"))
 	require.NoError(t, err)
-	require.Len(t, files, 6)
+	require.Len(t, files, 7)
 	for _, f := range files {
 		assert.True(t, pgs.Detect(testfiles.Read(t, "pgs/"+filepath.Base(f))), f)
 	}

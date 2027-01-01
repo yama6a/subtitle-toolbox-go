@@ -16,9 +16,10 @@ RUN --mount=type=cache,target=/root/.cache/go-build,id=go-build-$TARGETARCH \
     go build -trimpath -ldflags="-s -w -X main.version=${VERSION}" -o /stbox ./cmd/stbox
 
 # Alpine packages the standard models of 67 languages only. The fast models of all languages take 355 MB,
-# the standard models 1,014 MB. The commit pins the content.
+# the standard models 1,014 MB. The commit pins the content, and Renovate moves it to the head of main.
 FROM --platform=$BUILDPLATFORM alpine:3@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS tessdata
-ARG TESSDATA_COMMIT=87416418657359cb625c412a48b6e1d6d41c29bd
+# renovate: datasource=git-refs depName=https://github.com/tesseract-ocr/tessdata_fast branch=main
+ARG TESSDATA_COMMIT=88169441a5a6de8aa40939d709b3db1ab4270774
 RUN apk add --no-cache git
 WORKDIR /tessdata
 RUN git init -q . \
