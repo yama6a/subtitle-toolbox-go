@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   go:
-    uses: pontiki-ab/gha/.github/workflows/go-ci.yaml@d59508917d76902d0c5070d67d70511749bb2b8c # v2.12.0
+    uses: pontiki-ab/gha/.github/workflows/go-ci.yaml@830c19c821b243da10277b22b9edc3fffa51113a # v2.15.0
 
   cross-compile:
     runs-on: ubuntu-26.04-arm
@@ -124,14 +124,14 @@ jobs:
           STBOX_REQUIRE_TESSERACT: '1'
 
   docker:
-    uses: pontiki-ab/gha/.github/workflows/docker-build-check.yaml@d59508917d76902d0c5070d67d70511749bb2b8c # v2.12.0
+    uses: pontiki-ab/gha/.github/workflows/docker-build-check.yaml@830c19c821b243da10277b22b9edc3fffa51113a # v2.15.0
     with:
       dockerfile: .build/Dockerfile
       build-args: VERSION=0.0.0-ci
       smoke-test: .build/smoke-test.sh 0.0.0-ci files docker run --rm -v "$PWD/testdata:/work/files:ro" "$IMAGE"
 
   docker-tesseract:
-    uses: pontiki-ab/gha/.github/workflows/docker-build-check.yaml@d59508917d76902d0c5070d67d70511749bb2b8c # v2.12.0
+    uses: pontiki-ab/gha/.github/workflows/docker-build-check.yaml@830c19c821b243da10277b22b9edc3fffa51113a # v2.15.0
     with:
       dockerfile: .build/tesseract.Dockerfile
       build-args: VERSION=0.0.0-ci
@@ -141,7 +141,7 @@ jobs:
     runs-on: ubuntu-26.04-arm
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: pontiki-ab/gha/.github/actions/shell-checks@d59508917d76902d0c5070d67d70511749bb2b8c # v2.12.0
+      - uses: pontiki-ab/gha/.github/actions/shell-checks@830c19c821b243da10277b22b9edc3fffa51113a # v2.15.0
         with:
           paths: .build/*.sh
 
@@ -149,4 +149,4 @@ jobs:
     runs-on: ubuntu-26.04-arm
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: pontiki-ab/gha/.github/actions/yaml-checks@d59508917d76902d0c5070d67d70511749bb2b8c # v2.12.0
+      - uses: pontiki-ab/gha/.github/actions/yaml-checks@830c19c821b243da10277b22b9edc3fffa51113a # v2.15.0
